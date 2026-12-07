@@ -216,7 +216,7 @@ const DEFAULT_CONFIG = {
     ],
     moreFeatured: [
 
-      { title: "NBC: America’s Got Talent", url: "https://www.youtube.com/watch?v=YcTLzmOCQnI", description: "" },
+      { title: "NBC: America’s Got Talent", url: "https://www.youtube.com/watch?v=dngyZZkyOyU", description: "" },
       {
         title: "New Years Eve 2024 @ Singapore",
         url: "https://www.youtube.com/watch?v=UstphUMqDoU",
