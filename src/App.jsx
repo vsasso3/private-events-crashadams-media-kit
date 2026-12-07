@@ -10,21 +10,39 @@ import BookingForm from "./components/BookingForm"
 // =====================
 // Dashboard Shell
 // =====================
+const MEDIA_KIT_PREVIEW_STYLE = `
+.mk-shell {--paper:#f5f3ed;--ink:#191916;--hero:#1b1b17;--hero-text:#fff9e9;--sub:#d6d2c6;--accent:#f5d561;--action-text:#191916;--line:#dedbd1;background:var(--paper);color:var(--ink);min-height:100vh;}
+.mk-shell[data-look="editorial"] {--paper:#f7f0e5;--ink:#34221d;--hero:#fff6e8;--hero-text:#37231e;--sub:#62473e;--accent:#a92c24;--action-text:#fff8ef;--line:#e2d2c4;}
+.mk-shell[data-look="marquee"] {--paper:#eaf0f8;--ink:#14233b;--hero:#101c39;--hero-text:#f5f8ff;--sub:#d5e3ff;--accent:#b9e8ff;--action-text:#101b35;--line:#d3ddeb;}
+.mk-chrome {border-bottom:1px solid var(--line);background:var(--paper);}
+.mk-top {max-width:1312px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.mk-wordmark {font-size:13px;font-weight:900;letter-spacing:.12em;white-space:nowrap;}.mk-wordmark span {font-weight:550;opacity:.63;}
+.mk-looks {display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:3px;border:1px solid var(--line);border-radius:99px;}.mk-looks button {font-size:12px;font-weight:750;padding:7px 12px;border-radius:99px;cursor:pointer;}.mk-looks button[aria-pressed="true"] {background:var(--ink);color:var(--paper);}.mk-loading {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.mk-main {padding:24px clamp(14px,3vw,40px) 72px;color:var(--ink);}.mk-stack {max-width:1264px;margin:auto;display:grid;gap:22px;}.mk-stack > .shadow-md {background:#fffdf8!important;border-color:var(--line)!important;box-shadow:none!important;border-radius:18px;}.mk-stack > .shadow-md > div {padding:clamp(18px,3vw,36px);}.mk-stack h2 {letter-spacing:-.025em;}.mk-stack p {max-width:76ch;}
+.mk-hero {position:relative;isolation:isolate;display:grid;grid-template-columns:1.2fr 1fr;background:var(--hero);color:var(--hero-text);min-height:460px;border:1px solid var(--line);border-radius:22px;overflow:hidden;}.mk-intro {position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(26px,5.6vw,76px);min-width:0;}.mk-kicker {font-size:11px;text-transform:uppercase;letter-spacing:.23em;font-weight:850;margin:0 0 20px;}.mk-kicker:before {content:"";display:inline-block;background:var(--accent);width:20px;height:2px;vertical-align:middle;margin-right:9px;}.mk-title {font-family:Impact,Haettenschweiler,"Arial Narrow Bold",system-ui,sans-serif;font-size:clamp(48px,8.2vw,112px);font-weight:900;letter-spacing:-.04em;line-height:.91;margin:0;}.mk-title span {display:block;}.mk-intro p {max-width:36ch;font-size:clamp(15px,1.5vw,19px);line-height:1.5;margin:22px 0 25px;color:var(--sub);}.mk-actions {display:flex;flex-wrap:wrap;gap:9px;}.mk-actions button {font-size:14px;font-weight:800;min-height:44px;padding:10px 16px;border-radius:6px;cursor:pointer;}.mk-primary {background:var(--accent);color:var(--action-text);}.mk-secondary {border:1px solid currentColor;color:var(--hero-text);}.mk-actions button:focus-visible,.mk-looks button:focus-visible,.mk-rail a:focus-visible {outline:2px solid #3298f5;outline-offset:3px;}.mk-photo {min-width:0;position:relative;min-height:280px;background:#c29352;}.mk-photo img {width:100%;height:100%;object-fit:cover;object-position:center 45%;position:absolute;inset:0;}.mk-photo:after {content:"";position:absolute;inset:0;box-shadow:inset 0 -36px 55px rgba(0,0,0,.12);pointer-events:none;}
+[data-look="editorial"] .mk-hero {grid-template-columns:1fr 1.2fr;border-radius:3px;}.mk-shell[data-look="editorial"] .mk-photo {order:-1;margin:20px 0 20px 20px;border-radius:1px;overflow:hidden;}.mk-shell[data-look="editorial"] .mk-title {font-family:Georgia,serif;font-weight:700;letter-spacing:-.07em;color:var(--accent);font-size:clamp(46px,7vw,96px);}.mk-shell[data-look="editorial"] .mk-primary {border-radius:0;}.mk-shell[data-look="editorial"] .mk-stack > .shadow-md {border-radius:3px;}
+.mk-shell[data-look="marquee"] .mk-hero {grid-template-columns:1fr;min-height:500px;border-radius:24px;}.mk-shell[data-look="marquee"] .mk-photo {position:absolute;inset:0;}.mk-shell[data-look="marquee"] .mk-photo:after {background:linear-gradient(90deg,rgba(6,18,46,.94) 0%,rgba(8,23,56,.73) 46%,rgba(9,26,56,.18) 100%);}.mk-shell[data-look="marquee"] .mk-photo img {object-position:center 38%;}.mk-shell[data-look="marquee"] .mk-title {font-family:system-ui,sans-serif;font-weight:950;letter-spacing:-.095em;}.mk-shell[data-look="marquee"] .mk-primary {border-radius:99px;}
+.mk-rail {background:#fffdf8;border:1px solid var(--line);border-radius:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 28px;align-items:center;padding:16px clamp(16px,3vw,30px);}.mk-stats {display:flex;gap:22px;}.mk-stat span {display:block;font-variant-numeric:tabular-nums;font-size:clamp(23px,3vw,34px);letter-spacing:-.05em;font-weight:900;line-height:1;}.mk-stat small {font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.1em;}.mk-social {display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;}.mk-social a {display:inline-flex;gap:5px;align-items:center;font-size:12px;font-weight:750;min-height:32px;}.mk-social svg {width:16px;height:16px;}.mk-email {font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;}.mk-booking {scroll-margin-top:22px;}
+@media (max-width:700px) {.mk-top {flex-direction:column;align-items:flex-start;padding:12px 15px;gap:8px;}.mk-hero,.mk-shell[data-look="editorial"] .mk-hero {grid-template-columns:1fr;min-height:0;}.mk-intro {padding:26px 21px 30px;}.mk-title {font-size:clamp(45px,12.5vw,68px);}.mk-intro p {margin:14px 0 17px;}.mk-kicker {margin-bottom:14px;}.mk-photo {min-height:222px;}.mk-shell[data-look="editorial"] .mk-photo {margin:12px 12px 0;min-height:170px;}.mk-shell[data-look="marquee"] .mk-hero {min-height:425px;align-items:end;}.mk-shell[data-look="marquee"] .mk-photo:after {background:linear-gradient(0deg,rgba(6,18,46,.97),rgba(6,18,46,.35) 84%);}.mk-rail {gap:12px;}}
+`
+
 function DashboardShell({ children, isLoading = false }) {
+  const [look, setLook] = useState("backstage")
   return (
-    <div className="min-h-screen">
-      <main className="bg-gray-50/60">
-        <header className="sticky top-0 z-10 bg-white/80 backdrop-blur border-b">
-          <div className="max-w-[1200px] mx-auto px-4 py-3 flex items-center justify-between">
-            <div className="font-semibold">Crash Adams – Media Kit</div>
-            <div className="text-xs text-gray-500 flex items-center gap-2">
-              {isLoading && <span className="animate-spin">⟳</span>}
-              <span>{isLoading ? "Loading data..." : "Crash Adams dashboard"}</span>
-            </div>
+    <div className="mk-shell" data-look={look}>
+      <style>{MEDIA_KIT_PREVIEW_STYLE}</style>
+      <header className="mk-chrome">
+        <div className="mk-top">
+          <div className="mk-wordmark">CRASH ADAMS <span> / PRIVATE EVENTS</span></div>
+          <div className="mk-looks" role="group" aria-label="Compare design directions">
+            {[["backstage", "Backstage"], ["editorial", "Editorial"], ["marquee", "Marquee"]].map(([id, label]) => (
+              <button key={id} type="button" aria-pressed={look === id} onClick={() => setLook(id)}>{label}</button>
+            ))}
           </div>
-        </header>
-        <div className="mx-auto px-4 py-6">{children}</div>
-      </main>
+          <span className="mk-loading" role="status">{isLoading ? "Updating audience figures" : "Audience figures ready"}</span>
+        </div>
+      </header>
+      <main>{children}</main>
     </div>
   )
 }
@@ -1053,143 +1071,41 @@ function EditableAnalyticsDashboard({ onLoadingChange }) {
 
   return (
     <div
-      className="min-h-screen p-6 md:p-8"
+      className="mk-main"
       style={{
-        background: colors._pageBg,
-        color: colors.text,
         fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial",
       }}
     >
-      <div className="max-w-[1100px] mx-auto space-y-5">
-        {/* Header */}
-        <Card className="overflow-hidden  shadow-md" style={{ background: colors._cardBg, borderColor: colors.border }}>
-          <CardContent>
-            <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
-              {/* Avatar */}
-              <div
-                className="relative rounded-xl overflow-hidden border shrink-0 flex items-center justify-center mx-auto sm:mx-0"
-                style={{
-                  width: avatarSize,
-                  height: avatarSize,
-                  borderColor: colors.border,
-                  background: colors.border,
-                }}
-              >
-                {imgOk && profile.photo ? (
-                  <img
-                    src={profile.photo || "/placeholder.svg"}
-                    alt="profile"
-                    className="h-full w-full object-cover"
-                    onError={() => setImgOk(false)}
-                  />
-                ) : (
-                  <div
-                    className="h-full w-full flex items-center justify-center text-xs"
-                    style={{ color: colors.muted, background: "#fff" }}
-                  >
-                    Add
-                  </div>
-                )}
-              </div>
-
-              {/* Info section */}
-              <div className="flex-1 text-center sm:text-left">
-                <h2 className="text-xl font-semibold">{profile.displayName || "Display Name"}</h2>
-
-                {/* View Switcher */}
-                <div className="mt-2 flex flex-wrap justify-center sm:justify-start gap-2 text-xs select-none">
-                  {[
-                    { id: "overview", label: "Overview" },
-                    // { id: "brands", label: "Live Events/Brands" },
-                    { id: "booking_form", label: "Booking Form" },
-
-                    // { id: "analytics", label: "Analytics" },
-
-                  ].map((b) => (
-                    <button
-                      key={b.id}
-                      type="button"
-                      role="button"
-                      aria-pressed={view === b.id}
-                      onPointerUp={(e) => {
-                        e.preventDefault()
-                        if (view !== b.id) setView(b.id)
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault()
-                          if (view !== b.id) setView(b.id)
-                        }
-                      }}
-                      className={`px-6 py-2 cursor-pointer rounded-full border inline-flex items-center gap-1.5 ${view === b.id ? "opacity-100" : "opacity-80 hover:opacity-100"
-                        }`}
-                      style={{
-                        borderColor: colors.border,
-                        background: view === b.id ? colors.secondary : "transparent",
-                        color: view === b.id ? "#0b0b0b" : colors.text,
-                      }}
-                    >
-                      <span className="pointer-events-none">{b.label}</span>
-                    </button>
-                  ))}
-                </div>
-
-                {/* Followers summary row */}
-                <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                  {/* Followers + Views */}
-                  <div className="flex justify-center sm:justify-start gap-6">
-                    <div>
-                      <div className="text-[9px] uppercase tracking-widest" style={{ color: colors.muted }}>
-                        Total Followers
-                      </div>
-                      <div className="text-2xl font-semibold">{fmtShort(totalFollowers)}</div>
-                    </div>
-                    <div>
-                      <div className="text-[9px] uppercase tracking-widest" style={{ color: colors.muted }}>
-                        Total Views
-                      </div>
-                      <div className="text-2xl font-semibold">10.0B</div>
-                    </div>
-                  </div>
-
-                  {/* Contact + Socials */}
-                  <div className="flex flex-col sm:items-end gap-3">
-                    <div className="flex items-center gap-2 bg-customYellow text-customBrown px-4 py-1 rounded-full shadow-sm w-full sm:w-fit mx-auto sm:mx-0">
-                      <MdEmail className="text-[18px] shrink-0" />
-                      <p className="text-xs sm:text-sm font-medium truncate">
-                        Contact Us :{" "}
-                        <a
-                          href="mailto:crashadamsmusic@crashadamsmusic.com"
-                          className="hover:underline break-all"
-                        >
-                          crashadamsmusic@crashadamsmusic.com
-                        </a>
-                      </p>
-                    </div>
-
-
-                    <div className="flex flex-wrap justify-center sm:justify-end gap-4">
-                      {PLATFORM_ORDER.filter((p) => p !== "tik_tok_backup").map((p) => (
-                        <a
-                          key={p}
-                          href={PLATFORM_LINKS[p]}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 hover:opacity-80 transition"
-                        >
-                          <div className="h-7 w-7 flex items-center justify-center">{PLATFORM_ICON[p]}</div>
-                          <span className="text-[14px] sm:text-[16px]">
-                            {fmtShort(normalizedPlatformData[p]?.stats?.followers)}
-                          </span>
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+      <div className="mk-stack">
+        {/* Artist and booking */}
+        <section className="mk-hero" aria-labelledby="artist-name">
+          <div className="mk-intro">
+            <div className="mk-kicker">Live music for private events</div>
+            <h1 id="artist-name" className="mk-title"><span>CRASH</span> <span>ADAMS</span></h1>
+            <p>Toronto-born pop duo. From full-band shows to stripped-back sets, we bring the songs and get the room singing.</p>
+            <div className="mk-actions">
+              <button className="mk-primary" type="button" onClick={() => { setView("booking_form"); requestAnimationFrame(() => document.getElementById("booking-panel")?.scrollIntoView({ block: "start" })) }}>Booking Form ↗</button>
+              <button className="mk-secondary" type="button" onClick={() => { setView("overview"); requestAnimationFrame(() => document.getElementById("overview")?.scrollIntoView({ block: "start" })) }}>Explore the kit</button>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+          <div className="mk-photo">
+            {imgOk && profile.photo && <img src={profile.photo} alt="Crash Adams" onError={() => setImgOk(false)} />}
+          </div>
+        </section>
+        <div className="mk-rail">
+          <div className="mk-stats">
+            <div className="mk-stat"><span>{fmtShort(totalFollowers)}</span><small>Total followers</small></div>
+            <div className="mk-stat"><span>10.0B</span><small>Total views</small></div>
+          </div>
+          <div className="mk-social" aria-label="Social media">
+            {PLATFORM_ORDER.filter((p) => p !== "tik_tok_backup").map((p) => (
+              <a key={p} href={PLATFORM_LINKS[p]} target="_blank" rel="noopener noreferrer" aria-label={PLATFORM_LABEL[p] + " " + fmtShort(normalizedPlatformData[p]?.stats?.followers)}>
+                <span aria-hidden="true">{PLATFORM_ICON[p]}</span>{fmtShort(normalizedPlatformData[p]?.stats?.followers)}
+              </a>
+            ))}
+          </div>
+          <a className="mk-email" href="mailto:crashadamsmusic@crashadamsmusic.com">Email bookings ↗</a>
+        </div>
 
         {/* Platform Switcher (Analytics only) */}
         {view === "analytics" && (
@@ -1282,7 +1198,7 @@ function EditableAnalyticsDashboard({ onLoadingChange }) {
             <>
               <Card className="shadow-md" style={{ background: colors._cardBg, borderColor: colors.border }}>
                 <CardContent>
-                  <BookingForm colors={colors} />
+                  <section id="booking-panel" className="mk-booking" aria-label="Booking Form"><BookingForm colors={colors} /></section>
                 </CardContent>
               </Card>
 
