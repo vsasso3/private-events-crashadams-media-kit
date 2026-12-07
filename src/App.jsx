@@ -87,7 +87,7 @@ const PLATFORM_ICON = {
 const PLATFORM_LINKS = {
   youtube: "https://www.youtube.com/channel/UCAxCk_CU0lnz6vJyslY9-Tw",
   tiktok: "https://www.tiktok.com/@crashadams?lang=en",
-  tik_tok_backup: "https://www.tiktok.com/@crashadams?lang=en",
+  tik_tok_backup: "https://www.tiktok.com/@crashadamsbackup?lang=en",
   instagram: "https://www.instagram.com/crashadams/",
   facebook: "https://www.facebook.com/crashadamsmusic/",
   snapchat: "https://www.snapchat.com/@crashadamsmusic?locale=en-US",
