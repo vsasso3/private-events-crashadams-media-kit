@@ -81,3 +81,9 @@
   .mk-shell[data-look="backstage"] .mt-6.border-l-4.border-customYellow li {padding:9px;font-size:13px;}
   .mk-shell[data-look="backstage"] .mk-stack .grid.gap-6[class~="md:grid-cols-3"] {grid-template-columns:minmax(0,1fr);gap:7px;}
 }
+
+/* Backstage is the public design. Keep the desktop header spacing without preview controls. */
+.mk-shell .mk-looks {display:none;}
+@media (min-width:701px) {
+  .mk-shell .mk-top {min-height:68px;}
+}
