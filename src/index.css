@@ -1,1 +1,33 @@
 @import "tailwindcss";
+/* Backstage phone layout; wider layouts and the other preview themes are unchanged. */
+@media (max-width:700px) {
+  .mk-shell[data-look="backstage"] .mk-top {padding:14px 16px;}
+  .mk-shell[data-look="backstage"] .mk-looks {display:none;}
+  .mk-shell[data-look="backstage"] .mk-main {padding:12px 12px 42px;}
+  .mk-shell[data-look="backstage"] .mk-stack {grid-template-columns:minmax(0,1fr);gap:12px;}
+  .mk-shell[data-look="backstage"] .mk-hero {border-radius:18px;}
+  .mk-shell[data-look="backstage"] .mk-photo {order:-1;min-height:0;height:clamp(170px,54vw,285px);}
+  .mk-shell[data-look="backstage"] .mk-photo img {object-position:center 36%;}
+  .mk-shell[data-look="backstage"] .mk-photo::after {background:linear-gradient(to top,var(--hero), transparent 32%);box-shadow:none;}
+  .mk-shell[data-look="backstage"] .mk-intro {padding:4px clamp(15px,5vw,26px) 22px;}
+  .mk-shell[data-look="backstage"] .mk-kicker {margin-bottom:9px;font-size:10px;letter-spacing:.17em;}
+  .mk-shell[data-look="backstage"] .mk-title {font-size:clamp(31px,10.25vw,60px);line-height:1.02;letter-spacing:-.055em;}
+  .mk-shell[data-look="backstage"] .mk-title span {display:inline;}
+  .mk-shell[data-look="backstage"] .mk-intro p {max-width:38ch;margin:10px 0 16px;font-size:15px;line-height:1.45;}
+  .mk-shell[data-look="backstage"] .mk-actions {display:grid;width:100%;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:8px;}
+  .mk-shell[data-look="backstage"] .mk-actions button {padding:8px 5px;min-height:48px;font-size:13px;border-radius:8px;}
+  .mk-shell[data-look="backstage"] .mk-rail {display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:13px 15px 8px;}
+  .mk-shell[data-look="backstage"] .mk-stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;}
+  .mk-shell[data-look="backstage"] .mk-stat {padding:1px 12px 5px;}
+  .mk-shell[data-look="backstage"] .mk-stat:first-child {padding-left:0;}
+  .mk-shell[data-look="backstage"] .mk-stat + .mk-stat {border-left:1px solid var(--line);}
+  .mk-shell[data-look="backstage"] .mk-stat span {font-size:clamp(25px,7vw,34px);}
+  .mk-shell[data-look="backstage"] .mk-social {margin-top:10px;padding-top:4px;border-top:1px solid var(--line);gap:0 14px;}
+  .mk-shell[data-look="backstage"] .mk-social a,.mk-shell[data-look="backstage"] .mk-email {min-height:44px;display:inline-flex;align-items:center;}
+  .mk-shell[data-look="backstage"] .mk-email {justify-self:start;}
+  .mk-shell[data-look="backstage"] .mk-stack > .shadow-md {border-radius:14px;min-width:0;}
+  .mk-shell[data-look="backstage"] .mk-stack > .shadow-md > div {padding:16px;}
+  .mk-shell[data-look="backstage"] .mk-stack .h-40 {height:auto;aspect-ratio:16/9;}
+  .mk-shell[data-look="backstage"] .mk-stack .h-80 {height:auto;aspect-ratio:9/16;}
+  .mk-shell[data-look="backstage"] .mk-booking :is(input,select,textarea) {font-size:16px!important;min-height:46px;}
+}
