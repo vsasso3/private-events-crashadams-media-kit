@@ -232,6 +232,32 @@ const DEFAULT_CONFIG = {
         thumbnail: "./thumbnails/Chicago.png",
       },
     ],
+    canYouRapLive: [
+      {
+        title: "RMS",
+        url: "https://www.instagram.com/reel/DA9_0N1vF2c/",
+        description: "Musikfest, opening for Big Time Rush",
+        thumbnail: "./thumbnails/can-you-rap-rms.webp",
+      },
+      {
+        title: "MICO",
+        url: "https://www.instagram.com/reel/C9YN5cLSNe2/",
+        description: "Canada Day at Celebration Square, Mississauga",
+        thumbnail: "./thumbnails/can-you-rap-mico.webp",
+      },
+      {
+        title: "Lil Dee",
+        url: "https://www.instagram.com/reel/C_PA-VtP2TA/",
+        description: "Live at Hudson Yards, New York City",
+        thumbnail: "./thumbnails/can-you-rap-lil-dee.webp",
+      },
+      {
+        title: "Honey Beezy",
+        url: "https://www.instagram.com/reel/DNqi19DRwHT/",
+        description: "New Heart freestyle, live in Dallas",
+        thumbnail: "./thumbnails/can-you-rap-honeyb33z.webp",
+      },
+    ],
     moreFeatured: [
 
       { title: "NBC: America’s Got Talent", url: "https://www.youtube.com/watch?v=dngyZZkyOyU", description: "" },
@@ -861,6 +887,21 @@ function HighlightsGrid({ items = [], colors = {} }) {
   )
 }
 
+function PerformanceGallerySection({ id, title, links, colors }) {
+  if (!links.length) return null
+
+  return (
+    <Card className="rounded-2xl shadow-md" style={{ background: colors._cardBg, borderColor: colors.border }}>
+      <CardContent>
+        <h2 id={id} className="text-xl uppercase tracking-widest mb-3 font-bold" style={{ color: colors.text }}>
+          {title}
+        </h2>
+        <VideoGallery links={links} colors={colors} itemTitleBold itemTitleColor={colors.text} />
+      </CardContent>
+    </Card>
+  )
+}
+
 function BrandLogo({ logo }) {
   const [failed, setFailed] = useState(false)
 
@@ -1266,20 +1307,18 @@ function EditableAnalyticsDashboard({ onLoadingChange }) {
                 </CardContent>
               </Card>
 
-              {/* LIVE MUSIC ACTIVATIONS */}
-              <Card className="rounded-2xl shadow-md" style={{ background: colors._cardBg, borderColor: colors.border }}>
-                <CardContent>
-                  <div className="text-xl uppercase tracking-widest mb-3 font-bold" style={{ color: colors.text }}>
-                    LIVE MUSIC ACTIVATIONS
-                  </div>
-                  <VideoGallery
-                    links={tagVideos.moreFeatured}
-                    colors={colors}
-                    itemTitleBold
-                    itemTitleColor={colors.text}
-                  />
-                </CardContent>
-              </Card>
+              <PerformanceGallerySection
+                id="live-music-activations"
+                title="Live Music Activations"
+                links={tagVideos.moreFeatured}
+                colors={colors}
+              />
+              <PerformanceGallerySection
+                id="can-you-rap"
+                title="Can You Rap?"
+                links={tagVideos.canYouRapLive}
+                colors={colors}
+              />
 
               {/* BRAND COLLABS */}
               <BrandCollabsSection />
