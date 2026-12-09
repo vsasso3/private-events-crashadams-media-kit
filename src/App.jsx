@@ -317,11 +317,11 @@ const DEFAULT_CONFIG = {
   ],
 
   brandCollabs: {
-    title: "NOTABLE BRAND COLLABS:",
+    title: "Notable brand collabs",
     logos: [
-      { name: "Meta", img: "https://cdn.simpleicons.org/meta" },
-      { name: "YouTube", img: "https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" },
-      { name: "Google", img: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" },
+      { name: "Meta", img: "./brands/meta.svg" },
+      { name: "YouTube", img: "./brands/youtube.svg" },
+      { name: "Google", img: "./brands/google.svg" },
       {
         name: "Old Spice",
         img: "./Old_Spice_logo_OldSpice.png",
@@ -334,7 +334,7 @@ const DEFAULT_CONFIG = {
         name: "Xbox",
         img: "./xbox-9-logo-png-transparent.png",
       },
-      { name: "Snapchat", img: "https://upload.wikimedia.org/wikipedia/it/c/c4/Snapchat_logo.svg" },
+      { name: "Snapchat", img: "./brands/snapchat.svg" },
       {
         name: "TikTok",
         img: "./tiktok.png",
@@ -345,11 +345,11 @@ const DEFAULT_CONFIG = {
       },
       {
         name: "Dubai Travel Board",
-        img: "https://i0.wp.com/www.matjoez.com/wp-content/uploads/2017/11/tourism-dubai-logo.png?fit=765%2C402&ssl=1",
+        img: "./brands/dubai-travel-board.png",
       },
       {
         name: "Hong Kong Tourism Board",
-        img: "https://upload.wikimedia.org/wikipedia/en/thumb/c/c0/HKTourismBoard.svg/250px-HKTourismBoard.svg.png",
+        img: "./brands/hong-kong-tourism-board.png",
       },
       {
         name: "HSBC",
@@ -359,7 +359,7 @@ const DEFAULT_CONFIG = {
         name: "TD Bank",
         img: "./td-canada.png",
       },
-      { name: "Nissan", img: "https://upload.wikimedia.org/wikipedia/commons/2/23/Nissan_2020_logo.svg" },
+      { name: "Nissan", img: "./brands/nissan.svg" },
       {
         name: "W Hotels",
         img: "./W-hotels.png",
@@ -371,20 +371,20 @@ const DEFAULT_CONFIG = {
       },
       {
         name: "Miller Genuine Draft",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9Y0YbpJOZBhgdJyJNwnXCMlk7JMVehGnQcw&s",
+        img: "./brands/miller-genuine-draft.png",
       },
-      { name: "Harry Rosen", img: "./HareyRosen.png" },
+      { name: "Lay’s", img: "./HareyRosen.png" },
       {
         name: "Fortnite",
         img: "./Fortnite.webp",
       },
-      { name: "San Jose Sharks", img: "https://upload.wikimedia.org/wikipedia/en/3/37/SanJoseSharksLogo.svg" },
-      { name: "NHL", img: "https://upload.wikimedia.org/wikipedia/en/3/3a/05_NHL_Shield.svg" },
+      { name: "San Jose Sharks", img: "./brands/san-jose-sharks.svg" },
+      { name: "NHL", img: "./brands/nhl.svg" },
       {
         name: "Chicago Cubs",
         img: "./Chicago_Cubs_logo.svg.png",
       },
-      { name: "Rixos Hotels", img: "https://upload.wikimedia.org/wikipedia/fr/c/c3/RIXOS-HOTELS-Logo.jpg" },
+      { name: "Rixos Hotels", img: "./brands/rixos-hotels.jpg" },
       {
         name: "Fender",
         img: "./fender-red-large.jpg",
@@ -861,41 +861,37 @@ function HighlightsGrid({ items = [], colors = {} }) {
   )
 }
 
-function BrandCollabsSection({ cfg = DEFAULT_CONFIG.brandCollabs, colors }) {
-  const border = { borderColor: colors.border }
+function BrandLogo({ logo }) {
+  const [failed, setFailed] = useState(false)
+
   return (
-    <Card className="shadow-md" style={{ background: colors._cardBg, ...border }}>
-      <CardContent>
-        <h2
-          className="text-xl font-bold tracking-wide mb-4 border-b pb-2 uppercase"
-          style={{ color: colors.text, borderColor: colors.border }}
-        >
-          {cfg.title}
-        </h2>
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 items-center justify-items-center">
-          {(cfg.logos || []).map((l, idx) => (
-            <div key={idx} className="w-28 h-16 flex items-center justify-center">
-              {l.img ? (
-                <img
-                  src={l.img || "/placeholder.svg"}
-                  alt={l.name}
-                  className="max-w-[100px] max-h-[40px] object-contain"
-                />
-              ) : (
-                <div className="text-sm font-semibold text-center" style={{ color: colors.text }}>
-                  {l.name}
-                </div>
-              )}
-            </div>
-          ))}
-          {(!cfg.logos || cfg.logos.length === 0) && (
-            <div className="text-sm" style={{ color: colors.muted }}>
-              Logos coming soon.
-            </div>
-          )}
-        </div>
-      </CardContent>
-    </Card>
+    <li className="mk-brand-tile" data-brand={logo.name}>
+      {logo.img && !failed ? (
+        <img src={logo.img} alt={logo.name} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+      ) : (
+        <span>{logo.name}</span>
+      )}
+    </li>
+  )
+}
+
+function BrandCollabsSection({ cfg = DEFAULT_CONFIG.brandCollabs }) {
+  const logos = cfg.logos || []
+
+  return (
+    <section className="mk-brand-wall" aria-labelledby="mk-brand-heading">
+      <header className="mk-brand-heading">
+        <p>Brand partnerships</p>
+        <h2 id="mk-brand-heading">{cfg.title}</h2>
+      </header>
+      {logos.length ? (
+        <ul className="mk-brand-grid" role="list">
+          {logos.map((logo) => <BrandLogo key={logo.name} logo={logo} />)}
+        </ul>
+      ) : (
+        <p>Logos coming soon.</p>
+      )}
+    </section>
   )
 }
 
@@ -1286,7 +1282,7 @@ function EditableAnalyticsDashboard({ onLoadingChange }) {
               </Card>
 
               {/* BRAND COLLABS */}
-              <BrandCollabsSection colors={colors} />
+              <BrandCollabsSection />
               {/* PRESS */}
               {/* <PressSection colors={colors} /> */}
             </>
