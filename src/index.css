@@ -87,3 +87,88 @@
 @media (min-width:701px) {
   .mk-shell .mk-top {min-height:68px;}
 }
+
+/* Brand partnerships: Backstage frame, neutral tiles for unaltered brand colors. */
+.mk-brand-wall {
+  min-width: 0;
+  padding: clamp(16px, 3.2vw, 38px);
+  color: var(--hero-text);
+  background: var(--hero);
+  border: 1px solid color-mix(in srgb, var(--hero-text) 16%, var(--hero));
+  border-radius: 22px;
+}
+.mk-brand-heading {
+  display: grid;
+  gap: 6px;
+  margin-bottom: clamp(14px, 2.3vw, 24px);
+}
+.mk-brand-heading p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.mk-brand-heading p::before {
+  content: "";
+  width: 19px;
+  height: 1px;
+  background: currentColor;
+}
+.mk-brand-heading h2 {
+  font-size: clamp(23px, 3vw, 36px);
+  font-weight: 850;
+  line-height: 1.1;
+  letter-spacing: -.033em;
+}
+.mk-brand-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(7px, 1vw, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mk-brand-tile {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-width: 0;
+  height: clamp(71px, 6.1vw, 90px);
+  padding: 9px 11px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #dedbd1;
+  border-radius: 10px;
+  color: #191916;
+  font-size: 12px;
+  font-weight: 750;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.mk-brand-tile img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 117px);
+  max-height: 34px;
+  object-fit: contain;
+}
+.mk-brand-tile:is([data-brand="W Hotels"], [data-brand="Snapchat"], [data-brand="NHL"], [data-brand="TD Bank"], [data-brand="Chicago Cubs"], [data-brand="KFC"]) img { max-height: 41px; }
+.mk-brand-tile:is([data-brand="Miller Genuine Draft"], [data-brand="San Jose Sharks"], [data-brand="Nissan"]) img { max-height: 45px; }
+.mk-brand-tile:is([data-brand="Qatar Airways"], [data-brand="The Standard Hotels"]) img { max-width: min(100%, 132px); }
+@media (max-width: 700px) {
+  .mk-brand-wall { border-radius: 14px; }
+  .mk-brand-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mk-brand-tile { grid-column: span 2; height: 65px; padding: 6px 8px; border-radius: 8px; }
+  .mk-brand-tile:last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }
+  .mk-brand-tile img { max-width: min(100%, 95px); }
+}
+@media (max-width: 360px) {
+  .mk-brand-wall { padding-inline: 12px; }
+  .mk-brand-grid { gap: 6px; }
+  .mk-brand-tile { height: 60px; padding-inline: 6px; }
+}
