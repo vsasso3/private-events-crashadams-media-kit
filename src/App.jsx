@@ -236,7 +236,7 @@ const DEFAULT_CONFIG = {
       {
         title: "Bethlehem, PA",
         url: "https://www.instagram.com/reel/DA9_0N1vF2c/",
-        description: "Musikfest",
+        description: "At Musikfest, while opening for Big Time Rush, we invited RMS out of the crowd to freestyle on the Steel Stage.",
         thumbnail: "./thumbnails/can-you-rap-rms.webp",
       },
       {
@@ -336,6 +336,7 @@ const DEFAULT_CONFIG = {
   highlights: [
     { emoji: "👥", bold: "29.7M Followers", text: " and 10B Total Views across platforms" },
     { emoji: "📺", bold: "Featured", text: " on America’s Got Talent (NBC)" },
+    { emoji: "🎸", bold: "16 Shows Across Europe and the UK", text: " supporting Walk Off The Earth on tour" },
     { emoji: "🎆", bold: "Official NYE Headliner", text: " Singapore 2024 and Hong Kong 2025" },
     { emoji: "🏆", bold: "Juno Nominee", text: " for 2024 and 2025" },
     { emoji: "🎵", bold: "450M Streams", text: " across video and audio platforms" },
@@ -887,7 +888,7 @@ function HighlightsGrid({ items = [], colors = {} }) {
   )
 }
 
-function PerformanceGallerySection({ id, title, links, colors }) {
+function PerformanceGallerySection({ id, title, description, links, colors }) {
   if (!links.length) return null
 
   return (
@@ -896,6 +897,7 @@ function PerformanceGallerySection({ id, title, links, colors }) {
         <h2 id={id} className="text-xl uppercase tracking-widest mb-3 font-bold" style={{ color: colors.text }}>
           {title}
         </h2>
+        {description && <p className="text-base leading-6 mb-4" style={{ color: colors.text }}>{description}</p>}
         <VideoGallery links={links} colors={colors} itemTitleBold itemTitleColor={colors.text} />
       </CardContent>
     </Card>
@@ -1315,7 +1317,8 @@ function EditableAnalyticsDashboard({ onLoadingChange }) {
               />
               <PerformanceGallerySection
                 id="can-you-rap"
-                title="Can You Rap?"
+                title="Can You Rap? Live"
+                description="We hand the mic to someone in the crowd and they freestyle over a Crash Adams song, right in the middle of our set. The online series took off with that same surprise. Live, it gives the crowd a moment that belongs to their show and gives the event a clip worth sharing."
                 links={tagVideos.canYouRapLive}
                 colors={colors}
               />
